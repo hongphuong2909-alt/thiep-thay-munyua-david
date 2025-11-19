@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Teacher's Day Card – Teacher Munyua David Chege</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffe6f2, #e6f7ff);
+      font-family: "Segoe UI", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 18px;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: #ffffffcc;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      backdrop-filter: blur(6px);
+      position: relative;
+      z-index: 10;
+      margin-bottom: 50px;
+    }
+    .title {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #d6336c;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      color: #444;
+    }
+    .photo {
+      width: 180px;
+      height: 240px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 4px solid #ffd6e7;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+    .photo img {width:100%; height:100%; object-fit:cover;}
+    .message {
+      text-align: left;
+      background: #fff8fa;
+      padding: 14px;
+      border-radius: 12px;
+      border-left: 4px solid #ff66a3;
+      margin-top: 14px;
+      line-height: 1.5;
+      font-size: 0.95rem;
+      color: #333;
+    }
+    .audio-btn {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 10px 20px;
+      background: #ff66a3;
+      color: white;
+      font-weight: bold;
+      border-radius: 999px;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 6px 14px rgba(255,102,163,0.4);
+      transition: .2s;
+    }
+    .audio-btn:hover {
+      background: #ff4d94;
+      transform: translateY(-2px);
+    }
+    .audio-status {
+      margin-top: 4px;
+      font-size: 0.85rem;
+      color: #555;
+    }
+    .petal {
+      position: fixed;
+      top:-10vh;
+      width:14px;
+      height:18px;
+      background:radial-gradient(circle at 30% 30%,#ffe6f2,#ff99c8 40%,#ff4d94 100%);
+      border-radius:60% 40% 70% 30%;
+      opacity:0.8;
+      pointer-events:none;
+      z-index:9999;
+      animation:fall linear infinite;
+    }
+    @keyframes fall {
+      0%{transform:translateY(-10vh) rotate(0deg); opacity:0;}
+      15%{opacity:0.9;}
+      100%{transform:translateY(110vh) rotate(360deg); opacity:0;}
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <h1 class="title">Happy Vietnamese Teachers' Day – 20/11</h1>
+  <p class="subtitle">Dear Teacher Munyua David Chege!</p>
+
+  <div class="photo">
+    <img src="thay_munyua.jpg" alt="Teacher Munyua David Chege">
+  </div>
+
+  <button class="audio-btn" id="audioToggle">🎵 Tap to play the song for you</button>
+  <div class="audio-status" id="audioStatus">
+    (If the music does not start, please tap again 1–2 times.)
+  </div>
+
+  <audio id="bgMusic" src="nhac.mp3" preload="auto" loop></audio>
+
+  <div class="message">
+    <p><strong>Dear Teacher Munyua David Chege,</strong></p>
+
+    <p>On the occasion of Vietnamese Teachers’ Day – November 20th, we, Class 7A – Secondary School No.2 Pho Lu, would like to express our sincere gratitude and best wishes to you.</p>
+
+    <p>Thank you for joining our English Festival and for inspiring us with your enthusiasm and passion. Your presence today has brought us great joy and motivation to learn English better every day.</p>
+
+    <p>We wish you good health, happiness, and continued success in your teaching career. With respect and appreciation, we hope to have more opportunities to learn from you in the future!</p>
+
+    <p style="margin-top:10px; font-style:italic; text-align:right;">
+      Sincerely,<br>
+      Class 7A – Secondary School No.2 Pho Lu
+    </p>
+  </div>
+</div>
+
+<script>
+  const audio = document.getElementById("bgMusic");
+  const btn = document.getElementById("audioToggle");
+  const statusText = document.getElementById("audioStatus");
+  let playing = false;
+
+  btn.addEventListener("click", async () => {
+    try {
+      if (!playing) {
+        await audio.play();
+        playing = true;
+        btn.textContent = "⏸ Pause music";
+        statusText.textContent = "Music is playing...";
+      } else {
+        audio.pause();
+        playing = false;
+        btn.textContent = "🎵 Tap to play the song for you";
+        statusText.textContent = "Music paused.";
+      }
+    } catch (e) {
+      statusText.textContent = "Please tap the button again if the music does not start.";
+    }
+  });
+
+  function createPetal() {
+    const petal = document.createElement("div");
+    petal.className = "petal";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = 10 + Math.random() * 10 + "s";
+    petal.style.animationDelay = Math.random() * 10 + "s";
+    document.body.appendChild(petal);
+    setTimeout(() => petal.remove(), 20000);
+  }
+  setInterval(createPetal, 600);
+</script>
+</body>
+</html>
